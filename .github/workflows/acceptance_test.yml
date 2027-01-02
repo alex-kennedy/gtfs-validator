@@ -206,7 +206,7 @@ jobs:
         run: |
           # Feeds are grouped into jobs of similar size. Jobs holding a feed above the threshold
           # run on the large runner; the others run on the free runner.
-          DATASETS=$(python3 scripts/mobility-database-harvester/harvest_latest_versions.py -d scripts/mobility-database-harvester/datasets_metadata -l gtfs_latest_versions.json --feeds "$FEED_LIST" --small-runner ubuntu-24.04 --large-runner ubuntu-latest-4-cores --large-feed-threshold-mb 50)
+          DATASETS=$(python3 scripts/mobility-database-harvester/harvest_latest_versions.py -d scripts/mobility-database-harvester/datasets_metadata -l gtfs_latest_versions.json --feeds "$FEED_LIST" --small-runner ubuntu-24.04 --large-runner ubuntu-24.04 --large-feed-threshold-mb 50)
           echo $DATASETS
           echo "matrix=$DATASETS" >> $GITHUB_OUTPUT
         env:
